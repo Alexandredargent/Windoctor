@@ -12,6 +12,8 @@ COMMANDS = {
 }
 COMMANDS.update({
     "Network configuration": "Get-NetIPConfiguration -ErrorAction Stop | Select-Object InterfaceAlias,IPv4Address,IPv4DefaultGateway,DNSServer",
+    "DNS resolution": "Resolve-DnsName example.com -DnsOnly -ErrorAction Stop | Select-Object Name,Type,IPAddress",
+    "Connectivity": "Test-NetConnection example.com -Port 443 -WarningAction SilentlyContinue | Select-Object ComputerName,RemotePort,TcpTestSucceeded",
     "DHCP": "Get-CimInstance Win32_NetworkAdapterConfiguration -Filter 'IPEnabled=True' | Select-Object Description,DHCPEnabled,DHCPServer",
     "Proxy": "Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings' | Select-Object ProxyEnable,ProxyServer,AutoConfigURL",
     "VPN": "Get-VpnConnection -ErrorAction Stop | Select-Object Name,ConnectionStatus,TunnelType",
@@ -65,6 +67,15 @@ def findings(data):
                 status = str(item.get("HealthStatus", "")).lower()
                 if status in ("unhealthy", "warning", "1", "2"):
                     add("warning", "Disk health warning: " + str(item.get("FriendlyName")), "Back up data and investigate using vendor diagnostics.")
+        elif name == "Connectivity":
+            if any(item.get("TcpTestSucceeded") is False for item in items):
+                add("warning", "HTTPS connectivity test failed", "Check DNS, gateway, proxy and firewall; the remote endpoint may also be unavailable.")
+        elif name == "Defender":
+            if any(item.get("RealTimeProtectionEnabled") is False for item in items):
+                add("info", "Defender real-time protection disabled", "Verify whether another managed antivirus is active.")
+        elif name == "Firewall":
+            if any(item.get("Enabled") is False or item.get("Enabled") == 0 for item in items):
+                add("warning", "Firewall profile disabled", "Review organizational security policy before making changes.")
         elif items:
             actions = {"System events": "Review event IDs and providers in Event Viewer; historical errors may be resolved.", "Device problems": "Inspect the device and error code in Device Manager.", "Stopped automatic services": "Check dependencies and triggers before starting services; some stopped services are normal."}
             if name in actions:
