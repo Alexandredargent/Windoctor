@@ -10,6 +10,17 @@ COMMANDS = {
     "Device problems": "Get-CimInstance Win32_PnPEntity -ErrorAction Stop | Where-Object {$_.ConfigManagerErrorCode -ne 0 -and $_.ConfigManagerErrorCode -ne 22} | Select-Object Name,ConfigManagerErrorCode",
     "Stopped automatic services": "Get-CimInstance Win32_Service -ErrorAction Stop | Where-Object {$_.StartMode -eq 'Auto' -and $_.State -eq 'Stopped'} | Select-Object Name,DisplayName,State"
 }
+COMMANDS.update({
+    "Network configuration": "Get-NetIPConfiguration -ErrorAction Stop | Select-Object InterfaceAlias,IPv4Address,IPv4DefaultGateway,DNSServer",
+    "DHCP": "Get-CimInstance Win32_NetworkAdapterConfiguration -Filter 'IPEnabled=True' | Select-Object Description,DHCPEnabled,DHCPServer",
+    "Proxy": "Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings' | Select-Object ProxyEnable,ProxyServer,AutoConfigURL",
+    "VPN": "Get-VpnConnection -ErrorAction Stop | Select-Object Name,ConnectionStatus,TunnelType",
+    "Updates installed": "Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 20 HotFixID,InstalledOn",
+    "Crash events": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,1001; StartTime=(Get-Date).AddDays(-30)} -MaxEvents 30 -ErrorAction Stop | Select-Object Id,ProviderName,TimeCreated",
+    "Battery": "Get-CimInstance Win32_Battery | Select-Object Name,EstimatedChargeRemaining,BatteryStatus",
+    "Defender": "Get-MpComputerStatus -ErrorAction Stop | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated",
+    "Firewall": "Get-NetFirewallProfile | Select-Object Name,Enabled"
+})
 
 
 def windows_checks():
