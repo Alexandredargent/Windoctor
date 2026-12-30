@@ -25,15 +25,25 @@ COMMANDS.update({
 })
 
 
-def windows_checks():
+ONLINE = {"DNS resolution", "Connectivity"}
+
+
+def windows_checks(progress=None, online=True):
     results = {}
     for name, command in COMMANDS.items():
+        if progress:
+            progress(name, len(results))
+        if not online and name in ONLINE:
+            results[name] = {"status": "skipped", "items": []}
+            continue
         if platform.system() != "Windows":
             results[name] = {"status": "unavailable", "reason": "Windows required", "items": []}
             continue
         try:
             script = "$ErrorActionPreference='Stop'; [Console]::OutputEncoding=[System.Text.Encoding]::UTF8; ConvertTo-Json -InputObject @(" + command + ") -Depth 4 -Compress"
-            proc = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script], capture_output=True, encoding="utf-8", errors="replace", timeout=30, check=True)
+            proc = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+                                  capture_output=True, encoding="utf-8", errors="replace", timeout=30,
+                                  check=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             items = json.loads(proc.stdout)
             results[name] = {"status": "ok", "items": items if isinstance(items, list) else [items]}
         except (OSError, subprocess.SubprocessError, ValueError) as exc:
@@ -54,6 +64,8 @@ def findings(data):
             add("warning", "Low free space: " + disk["mount"], "Review large files and use Windows Storage settings.")
     checks = data.get("Windows checks", {})
     for name, result in checks.items():
+        if result["status"] == "skipped":
+            continue
         if result["status"] != "ok":
             add("info", name + " unavailable", "Check permissions and hardware/provider support; no health conclusion is possible.")
             continue
@@ -79,5 +91,6 @@ def findings(data):
         elif items:
             actions = {"System events": "Review event IDs and providers in Event Viewer; historical errors may be resolved.", "Device problems": "Inspect the device and error code in Device Manager.", "Stopped automatic services": "Check dependencies and triggers before starting services; some stopped services are normal."}
             if name in actions:
-                add("warning" if name == "Device problems" else "info", f"{name}: {len(items)} entries", actions[name])
+                noun = "entry" if len(items) == 1 else "entries"
+                add("warning" if name == "Device problems" else "info", f"{name}: {len(items)} {noun}", actions[name])
     return output

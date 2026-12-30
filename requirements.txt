@@ -1,1 +1,2 @@
 psutil>=5.9,<8
+PySide6-Essentials>=6.8,<6.11

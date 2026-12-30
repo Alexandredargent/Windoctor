@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WinDoctor — Windows performance and storage monitor</title>
+<meta name="description" content="Watch CPU, memory, GPU and network activity, find large folders and duplicates, and compare Windows diagnostic reports. Free, portable and open source.">
+<meta name="theme-color" content="#090f18">
+<link rel="canonical" href="https://alexandredargent.github.io/Windoctor/">
+<meta property="og:title" content="WinDoctor — See what’s slowing your PC down">
+<meta property="og:description" content="Explore live performance, disk usage and diagnostic snapshots on Windows 10 and 11.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexandredargent.github.io/Windoctor/">
+<meta property="og:image" content="https://alexandredargent.github.io/Windoctor/share.png">
+<meta property="og:image:alt" content="WinDoctor with a sample Windows performance dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="./"><img src="icon.png" width="36" height="36" alt="">WinDoctor</a>
+<a href="#guide">Quick guide</a><a href="#faq">FAQ</a>
+<a class="source" href="https://github.com/Alexandredargent/Windoctor">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main>
+<section class="hero wrap" aria-labelledby="headline">
+<div class="intro">
+<p class="label"><i></i> Windows diagnostics</p>
+<h1 id="headline">What’s slowing<br><em>your PC down?</em></h1>
+<p class="desc">Watch CPU, memory and GPU activity in real time. Find what’s filling your drive and compare reports before and after a change.</p>
+<div class="actions">
+<a class="button" href="https://github.com/Alexandredargent/Windoctor/releases/latest/download/WinDoctor.exe">
+<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.4v8.4H1zm9.6 0H19v8.4h-8.4zM1 10.6h8.4V19H1zm9.6 0H19V19h-8.4z"/></svg>Download for Windows</a>
+<a class="notes" href="https://github.com/Alexandredargent/Windoctor/releases/latest">Release notes ↗</a></div>
+<p class="small">Windows 10 &amp; 11 · x64 · Portable EXE · Unsigned</p>
+</div>
+<figure>
+<a class="screen" href="overview.png" aria-label="Enlarge the selected WinDoctor preview">
+<img id="shot" src="overview.png" width="1120" height="760" alt="Overview with live resource graphs, three drives and network speeds">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+</a>
+<figcaption>
+<div class="toggle" role="group" aria-label="App preview" hidden>
+<button type="button" aria-pressed="true" data-view="overview">Overview</button>
+<button type="button" aria-pressed="false" data-view="storage" data-alt="Storage analyzer showing folders ranked by size and a breakdown by file type">Storage</button>
+<button type="button" aria-pressed="false" data-view="insights" data-alt="Insights showing a free space goal and a recent CPU spike">Insights</button>
+</div>
+<span>Sample data</span>
+</figcaption>
+</figure>
+</section>
+<section class="guide wrap" id="guide">
+<p class="label">Quick guide</p>
+<h2>Three places to start.</h2>
+<ol>
+<li><span>01</span><h3>Catch a slowdown</h3><p>Open WinDoctor and repeat the task that felt slow. Hover over the graph in <strong>Overview</strong> to inspect a peak. After 65 readings, try <strong>Insights → Check for spikes</strong>.</p></li>
+<li><span>02</span><h3>Track down large files</h3><p>Press <kbd>Ctrl</kbd> + <kbd>O</kbd> to pick a folder, then choose <strong>Analyze</strong>. Open the biggest folders or look for duplicate files. WinDoctor leaves every file in place.</p></li>
+<li><span>03</span><h3>See what changed</h3><p>Run <strong>Diagnostics</strong> before and after a change, such as a driver update. Load the two saved JSON files in <strong>Snapshots</strong> to compare the results side by side.</p></li>
+</ol>
+</section>
+<section class="faq wrap" id="faq">
+<div><p class="label">FAQ</p><h2>Good to know</h2></div>
+<div>
+<details open><summary>What stays on my PC?</summary><p>WinDoctor keeps readings and file lists on your PC. Reports can include paths, device IDs and IP addresses, so review them before sharing. Optional connectivity checks contact example.com. They’re off by default in the desktop app and on by default in the command-line scanner.</p></details>
+<details><summary>How do I run WinDoctor?</summary><p>Download and open WinDoctor.exe on 64-bit Windows 10 or 11. There’s no installer. This build is unsigned, so Windows may show a warning. Compare the file’s SHA-256 hash with SHA256SUMS.txt on the <a href="https://github.com/Alexandredargent/Windoctor/releases/latest">release page</a> or <a href="https://github.com/Alexandredargent/Windoctor#run-test-and-build">build from source</a>.</p></details>
+<details><summary>Can it change settings or delete files?</summary><p>Scans don’t delete files or disable startup apps. Diagnostics saves an HTML report and a JSON snapshot. The only repair in <strong>Tools</strong> clears the Windows DNS cache, and it asks for confirmation first.</p></details>
+<details><summary>How does it detect spikes?</summary><p>A local model compares the last five readings with earlier activity in this session. A spike can be normal when a game launches or a video finishes rendering. No account or cloud AI service is required.</p></details>
+<details><summary>Why are some GPU readings missing?</summary><p>Available readings depend on the adapter and driver. WinDoctor can show temperature and video memory on supported NVIDIA cards. On other systems it tries to show the busiest GPU engine reported by Windows.</p></details>
+<details><summary>Which keyboard shortcuts can I use?</summary>
+<dl><dt>Switch pages</dt><dd>Ctrl + 1–9</dd><dt>Choose a folder</dt><dd>Ctrl + O</dd><dt>Refresh readings or lists</dt><dd>F5</dd></dl></details>
+<details><summary>How can I report a problem?</summary><p><a href="https://github.com/Alexandredargent/Windoctor/issues">Open a GitHub issue</a> with your Windows version and the steps to reproduce it. Remove personal details from screenshots and reports first.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="icon.png" width="26" height="26" alt="">WinDoctor</a><a href="https://alexandredargent.github.io/SoundScout/">SoundScout ↗</a><a href="https://github.com/Alexandredargent/Windoctor">Source code ↗</a><a href="https://github.com/Alexandredargent/Windoctor/releases/latest">Downloads ↗</a></footer>
+<dialog aria-label="App preview"><form method="dialog"><button autofocus>Close ×</button></form><img alt=""></dialog>
+<script>
+const toggle = document.querySelector('.toggle')
+const screenLink = document.querySelector('.screen')
+const shot = document.querySelector('#shot')
+const dialog = document.querySelector('dialog')
+const large = dialog.querySelector('img')
+toggle.firstElementChild.dataset.alt = shot.alt
+toggle.hidden = false
+for (const button of toggle.children) {
+  button.onclick = () => {
+    for (const item of toggle.children) item.setAttribute('aria-pressed',String(item===button))
+    screenLink.href = shot.src = button.dataset.view + '.png'
+    shot.alt = button.dataset.alt
+  }
+}
+if (dialog.showModal) screenLink.onclick = event => {
+  event.preventDefault()
+  large.src = shot.src
+  large.alt = shot.alt
+  dialog.showModal()
+}
+dialog.onclick = event => { if (event.target === dialog) dialog.close() }
+</script>
+</body></html>
